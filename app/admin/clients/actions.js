@@ -42,7 +42,17 @@ export async function createClientRow(form) {
   const slug = toSlug(form.get('slug') || v.name);
   if (!slug) return { error: 'Could not generate a slug from the name.' };
 
-  const { error } = await supabase.from('clients').insert({ ...v, slug });
+  // New clients go to the end of the admin order (once positions exist).
+  const row = { ...v, slug };
+  const { data: last, error: lastErr } = await supabase
+    .from('clients')
+    .select('sort_order')
+    .not('sort_order', 'is', null)
+    .order('sort_order', { ascending: false })
+    .limit(1);
+  if (!lastErr && last?.length) row.sort_order = (last[0].sort_order ?? 0) + 1;
+
+  const { error } = await supabase.from('clients').insert(row);
   if (error) {
     console.error('createClientRow:', error.message);
     return { error: 'Could not save client. Please try again.' };
@@ -127,6 +137,25 @@ export async function deleteClientRow(form) {
   const logoPath = deleted?.[0]?.logo_storage_path;
   if (logoPath) {
     try { await createServiceClient().storage.from(STORAGE_BUCKET).remove([logoPath]); } catch {}
+  }
+  bust();
+  return { ok: true };
+}
+
+// Saves the full display order: ids[0] becomes position 1, ids[1] position 2, etc.
+export async function reorderClients(ids) {
+  const supabase = await requireAdmin();
+  if (!Array.isArray(ids) || ids.length === 0) return { error: 'Nothing to reorder.' };
+  const clean = ids.map((x) => String(x));
+  if (new Set(clean).size !== clean.length) return { error: 'Duplicate clients in order.' };
+
+  const results = await Promise.all(
+    clean.map((id, i) => supabase.from('clients').update({ sort_order: i + 1 }).eq('id', id))
+  );
+  const failed = results.find((r) => r.error);
+  if (failed) {
+    console.error('reorderClients:', failed.error.message);
+    return { error: 'Could not save the order. Has supabase/clients-sort-order.sql been run?' };
   }
   bust();
   return { ok: true };

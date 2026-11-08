@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { SITE_DATA } from '../src/data';
 import {
-  Reveal, ImgBox, Hero, ClientMarquee, CTABlock, QuoteBlock,
+  Reveal, ImgBox, Hero, ClientMarquee, CTABlock,
 } from '../src/components';
 import HomeFeatured from './HomeFeatured';
 import { getFeaturedProjects, getServiceCovers, getActiveHeroSlides, getClientRoster } from '../lib/queries';
@@ -23,7 +23,7 @@ const STRUCTURED_DATA = [
     logo: `${SITE_URL}/brand/logo-square.png`,
     email: 'anchorassociates.builders@gmail.com',
     telephone: '+92 334 7999336',
-    address: { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' },
+    address: { '@type': 'PostalAddress', streetAddress: 'Office 24, First Floor, Mall 9, G9 Markaz', addressLocality: 'Islamabad', addressCountry: 'PK' },
   },
   {
     '@context': 'https://schema.org',
@@ -185,13 +185,6 @@ export default async function HomePage() {
           </div>
         </div>
         <ClientMarquee clients={clients.map((c) => ({ name: c.name }))} />
-      </section>
-
-      {/* Testimonial */}
-      <section className="section warm">
-        <div className="container-narrow">
-          <QuoteBlock quote={SITE_DATA.TESTIMONIALS[1].quote} who={SITE_DATA.TESTIMONIALS[1].who} />
-        </div>
       </section>
 
       <CTABlock />

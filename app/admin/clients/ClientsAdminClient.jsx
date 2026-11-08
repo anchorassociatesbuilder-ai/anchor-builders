@@ -1,12 +1,14 @@
 'use client';
-import React, { useState, useTransition, useRef } from 'react';
+import React, { useState, useTransition, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient as createSupabaseClient } from '../../../utils/supabase/client';
 import { convertToWebp, isImageFile, MAX_UPLOAD_BYTES } from '../../../utils/image';
-import { createClientRow, updateClientRow, deleteClientRow, updateClientLogo, deleteClientLogo } from './actions';
+import { createClientRow, updateClientRow, deleteClientRow, updateClientLogo, deleteClientLogo, reorderClients } from './actions';
 
 const SECTORS = ['Government', 'Retainer', 'Private'];
 const LOGO_BUCKET = 'project-images';
+// Clients per row on the public Clients page (desktop). Narrower screens show fewer.
+const PER_ROW = 8;
 
 function emptyForm() {
   return {
@@ -27,6 +29,8 @@ export default function ClientsAdminClient({ initial }) {
   const [draft, setDraft] = useState(emptyForm());
   const [error, setError] = useState('');
   const [flash, setFlash] = useState('');
+  const [list, setList] = useState(initial);
+  useEffect(() => { setList(initial); }, [initial]);
 
   const [logoState, setLogoState] = useState({ url: null, storagePath: null });
   const [logoUploading, setLogoUploading] = useState(false);
@@ -183,6 +187,24 @@ export default function ClientsAdminClient({ initial }) {
 
   const isEditing = (id) => editingId === id;
 
+  // Move the client at index `from` to index `to`; everyone in between shifts by one.
+  function moveClient(from, to) {
+    const target = Math.max(0, Math.min(list.length - 1, to));
+    if (from === target || from < 0 || from >= list.length) return;
+    const next = [...list];
+    const [item] = next.splice(from, 1);
+    next.splice(target, 0, item);
+    setList(next);
+    setError('');
+    setFlash('');
+    startTransition(async () => {
+      const res = await reorderClients(next.map((c) => c.id));
+      if (res?.error) { setError(res.error); setList(initial); return; }
+      setFlash('Order saved.');
+      router.refresh();
+    });
+  }
+
   return (
     <div className="admin-card-wrap">
       {flash && <div className="form-flash">{flash}</div>}
@@ -209,10 +231,18 @@ export default function ClientsAdminClient({ initial }) {
         </form>
       )}
 
+      <p className="field-hint mono" style={{ margin: '4px 0 12px' }}>
+        The public Clients page shows {PER_ROW} clients per row on desktop: positions 1 to {PER_ROW} are the
+        first row, {PER_ROW + 1} to {PER_ROW * 2} the second row, and so on (rows are shorter on tablets and phones).
+        Use the arrows, or type a position number, to reorder. Everything in between shifts to make room.
+      </p>
+      {!showAdd && !editingId && error && <div className="form-error">{error}</div>}
+
       <div className="admin-table-wrap">
         <table className="admin-table">
           <thead>
             <tr>
+              <th style={{ width: 150 }}>Position</th>
               <th>Client</th>
               <th>Sector</th>
               <th style={{ width: 70 }}>Since</th>
@@ -220,13 +250,21 @@ export default function ClientsAdminClient({ initial }) {
             </tr>
           </thead>
           <tbody>
-            {initial.length === 0 && (
-              <tr><td colSpan={4} className="admin-empty">No clients yet.</td></tr>
+            {list.length === 0 && (
+              <tr><td colSpan={5} className="admin-empty">No clients yet.</td></tr>
             )}
-            {initial.map((c) => (
-              isEditing(c.id) ? (
-                <tr key={c.id} className="editing">
-                  <td colSpan={4}>
+            {list.map((c, idx) => (
+              <React.Fragment key={c.id}>
+              {idx % PER_ROW === 0 && (
+                <tr className="row-marker">
+                  <td colSpan={5} className="mono small muted" style={{ background: 'var(--bg-2)' }}>
+                    ROW {idx / PER_ROW + 1} · positions {idx + 1} to {Math.min(idx + PER_ROW, list.length)}
+                  </td>
+                </tr>
+              )}
+              {isEditing(c.id) ? (
+                <tr className="editing">
+                  <td colSpan={5}>
                     <form className="admin-form inline" onSubmit={onEditSubmit}>
                       <ClientFields draft={draft} setDraft={setDraft} disabled={pending} />
                       {error && <div className="form-error">{error}</div>}
@@ -287,7 +325,21 @@ export default function ClientsAdminClient({ initial }) {
                   </td>
                 </tr>
               ) : (
-                <tr key={c.id}>
+                <tr>
+                  <td>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <PositionInput
+                        value={idx + 1}
+                        max={list.length}
+                        disabled={pending}
+                        onCommit={(n) => moveClient(idx, n - 1)}
+                      />
+                      <button type="button" className="link-btn" title="Move up" aria-label={`Move ${c.name} up`}
+                        onClick={() => moveClient(idx, idx - 1)} disabled={pending || idx === 0}>↑</button>
+                      <button type="button" className="link-btn" title="Move down" aria-label={`Move ${c.name} down`}
+                        onClick={() => moveClient(idx, idx + 1)} disabled={pending || idx === list.length - 1}>↓</button>
+                    </div>
+                  </td>
                   <td>
                     {c.logo_url && (
                       /* eslint-disable-next-line @next/next/no-img-element */
@@ -304,7 +356,8 @@ export default function ClientsAdminClient({ initial }) {
                     <button className="link-btn danger" onClick={() => onDelete(c)} disabled={pending}>Delete</button>
                   </td>
                 </tr>
-              )
+              )}
+              </React.Fragment>
             ))}
           </tbody>
         </table>
@@ -374,5 +427,34 @@ function ClientFields({ draft, setDraft, disabled }) {
         />
       </div>
     </div>
+  );
+}
+
+// Number box: type a position and press Enter or leave the box to move the client there.
+function PositionInput({ value, max, disabled, onCommit }) {
+  const [text, setText] = useState(String(value));
+  useEffect(() => { setText(String(value)); }, [value]);
+
+  function commit() {
+    const n = Math.round(Number(text));
+    if (!Number.isFinite(n) || n < 1) { setText(String(value)); return; }
+    const clamped = Math.min(max, n);
+    setText(String(clamped));
+    if (clamped !== value) onCommit(clamped);
+  }
+
+  return (
+    <input
+      type="number"
+      min={1}
+      max={max}
+      value={text}
+      disabled={disabled}
+      onChange={(e) => setText(e.target.value)}
+      onBlur={commit}
+      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}
+      aria-label="Position"
+      style={{ width: 64, padding: '6px 8px' }}
+    />
   );
 }

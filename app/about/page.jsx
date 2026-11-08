@@ -1,24 +1,16 @@
 import React from 'react';
 import { SITE_DATA } from '../../src/data';
 import { Reveal, ImgBox, CTABlock } from '../../src/components';
+import { getSiteImages } from '../../lib/queries';
+import { balancedSpanClass } from '../../src/grid';
 
 export const metadata = { title: 'About — Anchor Associates & Builders' };
+export const dynamic = 'force-dynamic';
 
-export default function AboutPage() {
-  const milestones = [
-    { yr: '2010', t: 'Anchor is founded', d: 'Anchor Associates & Builders is established in Islamabad with a focus on civil and MEP construction.' },
-    { yr: '2014', t: 'First retainer client — PTCL', d: 'A multi-year retainer with Pakistan Telecommunication Company opens consistent commercial work.' },
-    { yr: '2016', t: 'PARC & NARC partnership begins', d: 'Anchor enters the agricultural research segment with cold storage, glass houses and photoperiod chambers.' },
-    { yr: '2019', t: 'PEC Category C-2', d: 'Pakistan Engineering Council registration upgraded to Category C-2, expanding eligibility for major government tenders.' },
-    { yr: '2022', t: 'Specialty studios division', d: 'Soundproof studios, board rooms and theatre set design grow into a dedicated specialty practice.' },
-    { yr: '2024', t: '150th project delivered', d: 'Alkaram University Administration Block, AZRI Lab Block at Umerkot, and the AIOU Call Center bring the project total past 150.' },
-  ];
-  const team = [
-    { n: 'Founder & Principal', src: SITE_DATA.IMG.teamA },
-    { n: 'Director of Operations', src: SITE_DATA.IMG.teamB },
-    { n: 'Head of MEP', src: SITE_DATA.IMG.teamC },
-    { n: 'Head of HSE', src: SITE_DATA.IMG.teamD },
-  ];
+export default async function AboutPage() {
+  // Story photo is managed in admin (Image editing); falls back to the default.
+  const siteImages = await getSiteImages();
+  const storyImage = siteImages.about_story || SITE_DATA.IMG.archE;
 
   // Two cohorts of differentiators for a balanced grid on About
   const diff = SITE_DATA.DIFFERENTIATORS;
@@ -29,7 +21,7 @@ export default function AboutPage() {
         <div className="container-wide">
           <div className="crumb">— ABOUT / OUR STORY</div>
           <div className="title">
-            <h1 className="hd-display" style={{ color: 'var(--on-dark)' }}>A firm built on <i style={{ color: '#d9c8a8' }}>integrity,</i> standards and craft.</h1>
+            <h1 className="hd-display" style={{ color: 'var(--on-dark)' }}>Grounded in <i style={{ color: '#d9c8a8' }}>trust</i> since day one.</h1>
             <p className="lede" style={{ color: 'rgba(236,232,223,0.7)' }}>Established in Islamabad in 2010, Anchor has grown steadily under experienced leadership — building a reputation earned project by project across government, institutional, and commercial sectors.</p>
           </div>
         </div>
@@ -39,7 +31,7 @@ export default function AboutPage() {
       <section className="section">
         <div className="container-wide">
           <div className="about-story-grid">
-            <Reveal mode="image"><ImgBox src={SITE_DATA.IMG.archE} ratio="r-tall" /></Reveal>
+            <Reveal mode="image"><ImgBox src={storyImage} ratio="r-tall" /></Reveal>
             <div className="about-story-col">
 
               <Reveal>
@@ -106,49 +98,10 @@ export default function AboutPage() {
 
           <div className="diff-grid light">
             {diff.map((d, i) => (
-              <Reveal key={d.k} delay={(i % 3) * 80} className="diff-card light">
+              <Reveal key={d.k} delay={(i % 3) * 80} className={`diff-card light ${balancedSpanClass(i, diff.length)}`}>
                 <span className="diff-num">— {d.k}</span>
                 <h3 className="diff-title">{d.t}</h3>
                 <p className="diff-body">{d.d}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Timeline */}
-      <section className="section warm">
-        <div className="container">
-          <div className="sec-head sec-center">
-            <div className="sh-l"><span className="eyebrow"><span className="dot"></span>MILESTONES</span></div>
-            <div className="sh-r"><h2 className="hd-1">A decade and a half, in chapters.</h2></div>
-          </div>
-          <div>
-            {milestones.map((m, i) => (
-              <Reveal key={i} className="timeline">
-                <div className="yr">{m.yr}</div>
-                <div className="ev">
-                  <div className="ev-title">{m.t}</div>
-                  <p>{m.d}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="section">
-        <div className="container-wide">
-          <div className="sec-head sec-center">
-            <div className="sh-l"><span className="eyebrow"><span className="dot"></span>LEADERSHIP</span></div>
-            <div className="sh-r"><h2 className="hd-1">The people steering every project.</h2></div>
-          </div>
-          <div className="about-team-grid">
-            {team.map((t, i) => (
-              <Reveal key={i}>
-                <ImgBox src={t.src} ratio="r-tall" />
-                <div style={{ marginTop: 14, fontFamily: 'var(--serif)', fontSize: 22 }}>{t.n}</div>
               </Reveal>
             ))}
           </div>

@@ -88,19 +88,10 @@ function Nav({ transparent = true, auth = null }) {
   );
 }
 
-// Nav auth: sign in link, admin link, or log out button.
+// Nav auth: admin link and log out button for signed-in users only. There is no
+// public sign in link; the login page is reached by typing /login or /admin.
 function NavAuth({ auth, mobile = false, onAfter }) {
-  if (!auth) {
-    return (
-      <Link
-        href="/login"
-        className={mobile ? 'mm-auth-link' : 'cta nav-auth'}
-        onClick={onAfter}
-      >
-        <span>Sign in ↗</span>
-      </Link>
-    );
-  }
+  if (!auth) return null;
   return (
     <span className={mobile ? 'mm-auth-group' : 'nav-auth-group'}>
       {auth.role === 'admin' && (
@@ -146,7 +137,8 @@ function SiteFooter() {
             <h5>Office</h5>
             <ul>
               <li>Anchor Associates &amp; Builders</li>
-              <li>Islamabad, Pakistan</li>
+              <li>Office 24, First Floor, Mall 9,</li>
+              <li>G9 Markaz, Islamabad.</li>
               <li style={{opacity: 0.6}}>PEC Registered · Cat. C-2</li>
             </ul>
           </div>

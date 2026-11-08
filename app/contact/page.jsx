@@ -33,7 +33,7 @@ export default function ContactPage() {
               </div>
               <div className="ci-block">
                 <span className="lbl">OFFICE</span>
-                <span className="val">Islamabad,<br/>Pakistan.</span>
+                <span className="val">Office 24, First Floor,<br/>Mall 9, G9 Markaz,<br/>Islamabad.</span>
               </div>
               <div className="ci-block">
                 <span className="lbl">REGISTRATION</span>

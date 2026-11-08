@@ -8,6 +8,7 @@ const ITEMS = [
   { href: '/admin/hero',           label: 'Hero' },
   { href: '/admin/categories',     label: 'Categories' },
   { href: '/admin/service-covers', label: 'Service covers' },
+  { href: '/admin/site-images',    label: 'Image editing' },
   { href: '/admin/projects',       label: 'Projects' },
   { href: '/admin/clients',        label: 'Clients' },
 ];

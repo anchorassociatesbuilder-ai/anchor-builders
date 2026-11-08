@@ -1,0 +1,31 @@
+# Anchor Builders, running notes
+
+Client: Anchor Associates & Builders. Hosting: Vercel Hobby (team `anchorassociatesbuilder-9866`) + Supabase Free. Client cannot pay for upgrades, so the site must stay within free tier limits.
+
+## Current state (2026-10-19)
+- Live domain: www.anchorassociatesandbuilders.com (anchor-builders.vercel.app is a stale copy).
+- Brand colors: Navy #13273F and White (chosen Oct 2026).
+- Clients shown on the site now come only from the admin list.
+- Vercel Image Optimization hit 100% of its free 5,000 transformations/month quota again (2026-10-19). This is a repeat of the early-October 2026 incident (see below), meaning the earlier fix reduced but did not eliminate transformation usage.
+
+## Image quota history
+- Early Oct 2026: ran out of the 5,000/month image transformation quota; Supabase cached egress also hit 10.3 of 5 GB because Vercel fetched raw camera originals.
+- Fix applied 2026-10-03: `next.config.mjs` images config trimmed to AVIF-only format, 3 device widths (640/1200/1920) + 2 thumbnail widths (256/384), 1-year cache TTL; added `app/ImageFallback.jsx`; shrank 192 storage photos via `scripts/shrink-storage-images.mjs` (backups in `_image-backups/storage-originals`, restore with `--restore`).
+- 2026-10-19: quota hit 100% again. Open question: more photos added since the Oct 3 fix, or transformation count is inherently too high for Hobby tier at current traffic/photo volume. Options discussed with client: switch `next/image` to `unoptimized: true` for storage images (serves as-is, no transformation cost, images already pre-sized/WebP from admin uploader), reduce width/format variants further, or accept paying for Vercel Pro if traffic genuinely requires it.
+
+## Notes for future sessions
+- Always check quota impact before adding image widths/formats or raising Supabase storage traffic.
+- Supabase Fair Use policy applies from 2026-11-02.
+
+## Latest (2026-11-08)
+- About page: "What sets Anchor apart" last card centered (balancedSpanClass, same as Home); headline now "Grounded in trust since day one."; Leadership and Milestones sections removed; Our Story photo now comes from admin.
+- New admin page Image editing (/admin/site-images, nav "Image editing"). Photo slots are listed in lib/siteImageSlots.js; add a slot there plus a getSiteImages()[key] read on the page to make another photo editable. Table: supabase/site_images.sql (RUN IN SUPABASE). Each slot has an upload/replace/remove and a free-text "where it appears" note.
+- Clients admin: position numbers with up/down arrows and a typeable number; moving one shifts the rest. Saves the full order via reorderClients. Shows "row" markers every 8 (the public logo wall is 8 per row on desktop; PER_ROW in ClientsAdminClient.jsx). Needs supabase/clients-sort-order.sql (RUN IN SUPABASE). Until it runs, the site keeps the old order and saving order shows an error. Clients with no position follow src/data.js order then name; new clients are added at the end.
+- Address changed to "Office 24, First Floor, Mall 9, G9 Markaz, Islamabad." in footer, contact page and Organization JSON-LD on Home.
+- Vice Chancellor quote block removed from Home only (kept in data.js and the PARC clients row on purpose).
+- Supabase SQL (site_images, clients sort_order) has been run and verified.
+- Removed the public Sign in link from the nav (src/components.jsx NavAuth returns null when signed out). /login still works by typing it; /admin sends signed-out visitors to /login. Signed-in admins still see Admin panel and Log out.
+- Open: Google may still show the old address from client pages or a Business Profile. See reply to client about Google Business Profile and structured data.
+
+## Earlier
+- Fixed unreadable body text in navy page headers (service detail description was dark ink on navy). Added a .page-header.dark rule in src/styles.css so body-lg, body-md and lede are cream. Other dark sections and headers checked, all already fine.
