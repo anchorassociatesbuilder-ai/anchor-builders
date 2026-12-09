@@ -29,3 +29,6 @@ Client: Anchor Associates & Builders. Hosting: Vercel Hobby (team `anchorassocia
 
 ## Earlier
 - Fixed unreadable body text in navy page headers (service detail description was dark ink on navy). Added a .page-header.dark rule in src/styles.css so body-lg, body-md and lede are cream. Other dark sections and headers checked, all already fine.
+
+## Deploy check (2026-12-09)
+- Pushes to main as GitHub account mrayyan6 (push access, main unprotected) are expected to auto-deploy on Vercel. Tested with a notes-only commit.
