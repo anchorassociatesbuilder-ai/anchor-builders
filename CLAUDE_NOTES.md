@@ -32,3 +32,6 @@ Client: Anchor Associates & Builders. Hosting: Vercel Hobby (team `anchorassocia
 
 ## Deploy check (2026-12-09)
 - Pushes to main as GitHub account mrayyan6 (push access, main unprotected) are expected to auto-deploy on Vercel. Tested with a notes-only commit.
+
+## Image framing (2026-12-09)
+- Images were cropped (object-fit: cover) and zoomed on hover/tap. Now `.img-box-img` uses object-fit: contain (whole photo visible, letterboxed on --bg-2), hover/tap scale removed from .img-box, .proj-card, .hover-img, and the hero Ken Burns zoom is off (hero frames still use cover so the full-bleed hero has no bars). next.config.mjs and image optimization untouched.

@@ -56,7 +56,7 @@ html.has-custom-cursor * { cursor: none !important; }
 
 /* ---------- Hero parallax + smoother ken burns ---------- */
 .hero-media .frame { transition: opacity 1.6s var(--ease), transform 1.6s var(--ease); }
-.hero-media .frame.active { animation: heroKB 14s ease-out forwards; }
+.hero-media .frame.active { animation: none; }
 @keyframes heroKB {
   from { transform: scale(1.04) translate3d(0,0,0); }
   to   { transform: scale(1.18) translate3d(-1.5%, -1%, 0); }
@@ -134,7 +134,7 @@ html.has-custom-cursor * { cursor: none !important; }
   z-index: 2;
 }
 .hover-img:hover .hover-img-overlay { clip-path: circle(120% at 50% 50%); }
-.hover-img:hover .bg { transform: scale(1.06); }
+
 .hover-img-label {
   font-family: var(--serif);
   font-style: italic;
@@ -159,8 +159,7 @@ html.has-custom-cursor * { cursor: none !important; }
 .proj-card:hover .img-box::after { clip-path: circle(140% at 50% 100%); }
 .proj-card .img-box .bg,
 .proj-card .img-box .img-box-img { transition: transform 1.6s var(--ease); }
-.proj-card:hover .img-box .bg,
-.proj-card:hover .img-box .img-box-img { transform: scale(1.08); }
+
 
 /* ---------- Split text ---------- */
 .split-text { display: inline; }
@@ -191,8 +190,7 @@ html.has-custom-cursor * { cursor: none !important; }
 /* ---------- Image hover scale already on .img-box, stronger now ---------- */
 .img-box .bg,
 .img-box .img-box-img { transition: transform 2s var(--ease); }
-.img-box:hover .bg,
-.img-box:hover .img-box-img { transform: scale(1.06); }
+
 
 /* ---------- Nav link hover sweep ---------- */
 .nav-center a { overflow: hidden; }
