@@ -395,7 +395,7 @@ ul { list-style: none; }
 }
 
 /* ---------- Image utility (ratio + bg) ---------- */
-.img-box { position: relative; overflow: hidden; background: var(--bg-2); }
+.img-box { position: relative; overflow: hidden; background: #13273F; }
 .img-box .bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 1.4s var(--ease); }
 .img-box .img-box-img { width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform 1.4s var(--ease); z-index: 0; }
 .img-box .ph {
