@@ -2,6 +2,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import ImgBackdrop from '../ImgBackdrop';
 import { Reveal } from '../../src/components';
 import { balancedSpanClass } from '../../src/grid';
 
@@ -56,6 +57,8 @@ function DbProjectCard({ project, ratio = 'r-43' }) {
     <Link href={href} className="proj-card" data-cursor="view" data-cursor-label="View">
       <div className={`img-box ${ratio}`}>
         {project.cover_image_url ? (
+          <>
+          <ImgBackdrop src={project.cover_image_url} sizes="(max-width: 800px) 100vw, (max-width: 1280px) 50vw, 33vw" />
           <Image
             src={project.cover_image_url}
             alt={project.title}
@@ -63,6 +66,7 @@ function DbProjectCard({ project, ratio = 'r-43' }) {
             sizes="(max-width: 800px) 100vw, (max-width: 1280px) 50vw, 33vw"
             className="img-box-img"
           />
+          </>
         ) : (
           <div className="ph">{project.title}</div>
         )}

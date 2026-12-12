@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import ImgBackdrop from '../../../ImgBackdrop';
 import { HorizontalSwiper } from '../../../../src/components';
 
 /**
@@ -24,6 +25,8 @@ export default function ExploreMore({ items = [], categorySlug, label }) {
         >
           <div className="img-box r-tall">
             {p.cover_image_url ? (
+              <>
+              <ImgBackdrop src={p.cover_image_url} sizes="(max-width: 800px) 80vw, 28vw" />
               <Image
                 src={p.cover_image_url}
                 alt={p.title}
@@ -31,6 +34,7 @@ export default function ExploreMore({ items = [], categorySlug, label }) {
                 sizes="(max-width: 800px) 80vw, 28vw"
                 className="img-box-img"
               />
+              </>
             ) : (
               <div className="ph">{p.title}</div>
             )}

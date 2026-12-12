@@ -54,8 +54,16 @@ export default function ProjectGallery({ images = [], initialIndex = 0, title = 
           const mount = i === startIndex || i === active || warm;
           if (!mount) return null;
           return (
+            <React.Fragment key={img.id || i}>
             <Image
-              key={img.id || i}
+              src={img.public_url}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes={MAIN_SIZES}
+              className={`img-box-bg pd-main-img${i === displayed ? ' is-shown' : ''}`}
+            />
+            <Image
               src={img.public_url}
               alt={img.alt_text || title}
               fill
@@ -64,6 +72,7 @@ export default function ProjectGallery({ images = [], initialIndex = 0, title = 
               onLoad={() => markLoaded(i)}
               className={`img-box-img pd-main-img${i === displayed ? ' is-shown' : ''}`}
             />
+            </React.Fragment>
           );
         })}
       </div>

@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import ImgBackdrop from '../../ImgBackdrop';
 import { HorizontalSwiper } from '../../../src/components';
 
 /**
@@ -25,6 +26,8 @@ export default function ServiceProjects({ items = [], categorySlug, label }) {
         >
           <div className="img-box r-43">
             {p.cover_image_url ? (
+              <>
+              <ImgBackdrop src={p.cover_image_url} sizes="(max-width: 800px) 80vw, 30vw" />
               <Image
                 src={p.cover_image_url}
                 alt={p.title}
@@ -32,6 +35,7 @@ export default function ServiceProjects({ items = [], categorySlug, label }) {
                 sizes="(max-width: 800px) 80vw, 30vw"
                 className="img-box-img"
               />
+              </>
             ) : (
               <div className="ph">{p.title}</div>
             )}

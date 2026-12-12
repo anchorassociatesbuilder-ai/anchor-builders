@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import ImgBackdrop from './ImgBackdrop';
 import { HorizontalSwiper } from '../src/components';
 
 export default function HomeFeatured({ items }) {
@@ -27,6 +28,8 @@ function FeaturedCard({ project }) {
     >
       <div className="img-box r-tall">
         {project.cover_image_url ? (
+          <>
+          <ImgBackdrop src={project.cover_image_url} sizes="(max-width: 800px) 80vw, 28vw" />
           <Image
             src={project.cover_image_url}
             alt={project.title}
@@ -34,6 +37,7 @@ function FeaturedCard({ project }) {
             sizes="(max-width: 800px) 80vw, 28vw"
             className="img-box-img"
           />
+          </>
         ) : (
           <div className="ph">{project.title}</div>
         )}

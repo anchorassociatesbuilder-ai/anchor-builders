@@ -47,3 +47,8 @@ Problem: current cards are a fixed 4:3 box with object-fit: contain on navy (#13
 3. Justified rows (fixed height, natural width): no bars, but card widths vary and the title/category text under cards gets awkward.
 4. Mounted-print frame: keep navy, add padding and thin inner border. Smallest change, least impressive.
 - Also pending: whether to hide empty categories (e.g. Pre-Construction & Design Services, 0 projects) from the filter pills.
+
+## Blurred backdrop (2026-12-12, local only, not pushed)
+- Pushed 7c1dbd1 (numbers removed from Projects filter pills). Then built option 1: app/ImgBackdrop.jsx renders a blurred cover copy (.img-box-bg in src/styles.css) behind the sharp contain image. Same src and sizes as the sharp image so it hits the same optimized URL (no extra transformation quota). Applied in ImgBox, ProjectsExplorer, HomeFeatured, clients/[id], category page, ExploreMore, ServiceProjects, ProjectGallery main image. Thumbnails left as-is.
+- Waiting on user to check localhost:3000 and approve before commit/push.
+- Tweaks (2026-12-12): blur lightened to blur(8px) brightness(.9). Hero frames now object-fit: contain over a blurred cover copy (.hero-frame-bg) so the whole photo shows. Al-Karam hero slide (008-img-0710.jpg) is portrait 1500x2000, so it shows narrow in the landscape hero; suggest swapping it in /admin/hero. Service 7 (agri) cover loads fine from Supabase and the optimizer, earlier miss looked like slow first load on the dev server.

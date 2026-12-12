@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import ImgBackdrop from '../../ImgBackdrop';
 import { notFound } from 'next/navigation';
 import { getCategoryWithProjects } from '../../../lib/queries';
 import { Reveal, CTABlock } from '../../../src/components';
@@ -53,6 +54,8 @@ export default async function CategoryPage({ params }) {
                   >
                     <div className="img-box r-43">
                       {p.cover_image_url ? (
+                        <>
+                        <ImgBackdrop src={p.cover_image_url} sizes="(max-width: 800px) 100vw, (max-width: 1280px) 50vw, 33vw" />
                         <Image
                           src={p.cover_image_url}
                           alt={p.title}
@@ -60,6 +63,7 @@ export default async function CategoryPage({ params }) {
                           sizes="(max-width: 800px) 100vw, (max-width: 1280px) 50vw, 33vw"
                           className="img-box-img"
                         />
+                        </>
                       ) : (
                         <div className="ph">{p.title}</div>
                       )}

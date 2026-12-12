@@ -293,7 +293,8 @@ ul { list-style: none; }
 .hero-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 .hero-media .frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s var(--ease); }
 .hero-media .frame.active { opacity: 1; }
-.hero-frame-img { object-fit: cover; object-position: center; }
+.hero-frame-img { object-fit: contain; object-position: center; z-index: 1; }
+.hero-frame-bg { object-fit: cover; object-position: center; filter: blur(10px) brightness(.85); transform: scale(1.08); z-index: 0; }
 @keyframes heroKenBurns {
   0% { transform: scale(1.05) translate(0,0); }
   100% { transform: scale(1.15) translate(-2%, -1%); }
@@ -398,6 +399,9 @@ ul { list-style: none; }
 .img-box { position: relative; overflow: hidden; background: #13273F; }
 .img-box .bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 1.4s var(--ease); }
 .img-box .img-box-img { width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform 1.4s var(--ease); z-index: 0; }
+/* Blurred copy of the photo behind the sharp one, so letterbox bars blend in. */
+.img-box .img-box-bg { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: blur(8px) brightness(.9); transform: scale(1.1); z-index: 0; pointer-events: none; }
+.img-box .img-box-img { z-index: 1; }
 .img-box .ph {
   position: absolute; inset: 0;
   background-image: repeating-linear-gradient(135deg, var(--bg-2) 0 16px, var(--bg) 16px 32px);

@@ -173,6 +173,15 @@ function ImgBox({ src, ratio = 'r-43', alt = '', className = '', label = '', pri
     <div className={`img-box ${ratio} ${className}`}>
       {(!loaded || err) && <div className="ph">{label || '— image —'}</div>}
       {src && !err && (
+        <>
+        <Image
+          src={src}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes={sizes || '(max-width: 800px) 100vw, (max-width: 1280px) 50vw, 33vw'}
+          className="img-box-bg"
+        />
         <Image
           src={src}
           alt={alt || label}
@@ -186,6 +195,7 @@ function ImgBox({ src, ratio = 'r-43', alt = '', className = '', label = '', pri
           }}
           className="img-box-img"
         />
+        </>
       )}
     </div>
   );
@@ -316,6 +326,16 @@ function Hero({ frames, eyebrow, title, sub }) {
         {frames.map((f, i) => (
           <div key={i} className={`frame${i === active ? ' active' : ''}`}>
             {(i === 0 || showRest) && (
+              <>
+              <Image
+                src={f.src}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="100vw"
+                priority={i === 0}
+                className="hero-frame-bg"
+              />
               <Image
                 src={f.src}
                 alt={f.caption || ''}
@@ -324,6 +344,7 @@ function Hero({ frames, eyebrow, title, sub }) {
                 priority={i === 0}
                 className="hero-frame-img"
               />
+              </>
             )}
           </div>
         ))}
