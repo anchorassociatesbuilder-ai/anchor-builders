@@ -35,3 +35,15 @@ Client: Anchor Associates & Builders. Hosting: Vercel Hobby (team `anchorassocia
 
 ## Image framing (2026-12-09)
 - Images were cropped (object-fit: cover) and zoomed on hover/tap. Now `.img-box-img` uses object-fit: contain (whole photo visible, letterboxed on --bg-2), hover/tap scale removed from .img-box, .proj-card, .hover-img, and the hero Ken Burns zoom is off (hero frames still use cover so the full-bleed hero has no bars). next.config.mjs and image optimization untouched.
+
+## Projects filter counts removed (2026-12-10)
+- Client asked for no numbers on the Projects filter pills. Removed the count badges and the counts memo from app/projects/ProjectsExplorer.jsx. `.count` CSS left in place (unused there).
+- Open: image framing (contain + navy bars) judged "average" by the client. Options sent to user, waiting on a pick. Empty categories (e.g. Pre-Construction, 0 projects) still show as pills; ask if they should be hidden.
+
+### Image framing options (proposed 2026-12-10, awaiting client/user pick)
+Problem: current cards are a fixed 4:3 box with object-fit: contain on navy (#13273F). Full photo shows, but portrait gets side bars and landscape gets top/bottom bars, so it looks like a small picture in a frame. Goal: whole image, no zoom, no card width/container issues for portrait or landscape.
+1. Blurred backdrop (recommended): same photo behind the sharp one, scaled up and blurred, so bars blend into the photo. Uniform grid, one extra image layer plus one CSS rule, works for any orientation. Apply to project cards, service cards, and project detail galleries.
+2. Masonry with natural heights: fixed column width, variable height, no bars or crop. Ragged grid, clashes with the 3-column balancedSpanClass logic. Better for galleries than the project list.
+3. Justified rows (fixed height, natural width): no bars, but card widths vary and the title/category text under cards gets awkward.
+4. Mounted-print frame: keep navy, add padding and thin inner border. Smallest change, least impressive.
+- Also pending: whether to hide empty categories (e.g. Pre-Construction & Design Services, 0 projects) from the filter pills.

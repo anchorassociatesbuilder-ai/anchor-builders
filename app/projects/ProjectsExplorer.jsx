@@ -8,14 +8,6 @@ import { balancedSpanClass } from '../../src/grid';
 export default function ProjectsExplorer({ categories, projects }) {
   const [cat, setCat] = useState('all');
 
-  const counts = useMemo(() => {
-    const c = { all: projects.length };
-    categories.forEach((cc) => {
-      c[cc.id] = projects.filter((p) => p.category?.id === cc.id).length;
-    });
-    return c;
-  }, [categories, projects]);
-
   const filtered = useMemo(() => {
     if (cat === 'all') return projects;
     return projects.filter((p) => p.category?.id === cat);
@@ -27,11 +19,11 @@ export default function ProjectsExplorer({ categories, projects }) {
         <div className="container-wide">
           <div className="filter-bar">
             <button className={cat === 'all' ? 'active' : ''} onClick={() => setCat('all')}>
-              All<span className="count">{counts.all}</span>
+              All
             </button>
             {categories.map((c) => (
               <button key={c.id} className={cat === c.id ? 'active' : ''} onClick={() => setCat(c.id)}>
-                {c.name}<span className="count">{counts[c.id] || 0}</span>
+                {c.name}
               </button>
             ))}
           </div>
